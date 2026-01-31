@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        form {
+            background-color: #ffffff;
+            width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        ul {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 0;
+            list-style: none;
+        }
+
+        ul li {
+            background-color: #ffffff;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Recherche de produits</h1>
+
+<a href="/">Retour</a>
+
+<form method="GET">
+    <label>Catégorie :</label>
+    <select name="categorie">
+        <option value="">Toutes</option>
+        <option>Fourniture</option>
+        <option>Accessoire</option>
+        <option>Électronique</option>
+    </select><br><br>
+
+    <label>Prix minimum :</label>
+    <input type="number" name="prix_min"><br><br>
+
+    <label>Prix maximum :</label>
+    <input type="number" name="prix_max"><br><br>
+
+    <label>
+        <input type="checkbox" name="stock"> En stock uniquement
+    </label><br><br>
+
+    <button type="submit">Rechercher</button>
+</form>
+
+<p><%= produits.length %> résultat(s)</p>
+
+<ul>
+    <% produits.forEach(p => { %>
+        <li>
+            <%= p.nom %> - <%= p.prix %> FCFA (Qté: <%= p.quantite %>)
+        </li>
+    <% }) %>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter produit</title>
+</head>
+<body>
+
+<h1>Ajouter un produit</h1>
+
+<a href="/">Retour</a>
+
+<% if (erreur) { %>
+    <p style="color:red;"><%= erreur %></p>
+<% } %>
+
+<form method="POST" action="/produits">
+    <label>Nom :</label><br>
+    <input type="text" name="nom" value="<%= data.nom || '' %>"><br><br>
+
+    <label>Prix (FCFA) :</label><br>
+    <input type="number" name="prix" value="<%= data.prix || '' %>"><br><br>
+
+    <label>Quantité :</label><br>
+    <input type="number" name="quantite" value="<%= data.quantite || '' %>"><br><br>
+
+    <label>Catégorie :</label><br>
+    <select name="categorie">
+        <option>Fourniture</option>
+        <option>Accessoire</option>
+        <option>Électronique</option>
+        <option>Autre</option>
+    </select><br><br>
+
+    <button type="submit">Ajouter</button>
+</form>
+
+</body>
+</html>

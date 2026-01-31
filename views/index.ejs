@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des produits</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e9f2ff;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-modifier { background-color: orange; color: white; }
+        .btn-modifier:hover { background-color: darkorange; }
+
+        .btn-supprimer { background-color: red; color: white; }
+        .btn-supprimer:hover { background-color: darkred; }
+
+        .btn-vendre { background-color: green; color: white; }
+        .btn-vendre:hover { background-color: darkgreen; }
+
+        .btn-disabled { background-color: grey; color: white; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<h1>Liste des produits</h1>
+
+<!-- Navigation -->
+<div style="text-align:center;">
+    <% nav.forEach(item => { %>
+        <a href="<%= item.lien %>"><%= item.label %></a>
+    <% }) %>
+</div>
+
+<!-- Tableau produits -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prix (FCFA)</th>
+        <th>Quantité</th>
+        <th>Catégorie</th>
+        <th>Actions</th>
+    </tr>
+
+    <% produits.forEach(produit => { %>
+        <tr>
+            <td><%= produit.id %></td>
+            <td><%= produit.nom %></td>
+            <td><%= produit.prix %></td>
+            <td>
+                <%= produit.quantite %>
+                <% if (produit.quantite === 0) { %>(Rupture)<% } %>
+            </td>
+            <td><%= produit.categorie %></td>
+            <td>
+                <a class="btn-modifier" href="/modifier/<%= produit.id %>">Modifier</a>
+
+                <% if (produit.quantite === 0) { %>
+                    <form style="display:inline;" method="POST" action="/produits/<%= produit.id %>/supprimer">
+                        <button class="btn-supprimer" type="submit">Supprimer</button>
+                    </form>
+                <% } else { %>
+                    <a class="btn-vendre" href="/vendre/<%= produit.id %>">Vendre</a>
+                <% } %>
+            </td>
+        </tr>
+    <% }) %>
+</table>
+
+</body>
+</html>

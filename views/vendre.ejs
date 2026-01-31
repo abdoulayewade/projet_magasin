@@ -1,0 +1,17 @@
+<h2>Vendre un produit</h2>
+
+<p><strong>Produit :</strong> <%= produit.nom %></p>
+<p><strong>Stock disponible :</strong> <%= produit.quantite %></p>
+
+<% if (erreur) { %>
+    <p style="color:red;"><%= erreur %></p>
+<% } %>
+
+<form method="POST">
+    <label>Quantité à vendre :</label>
+    <input type="number" name="quantite_vendue" min="1" required>
+
+    <button type="submit">Vendre</button>
+</form>
+
+<a href="/">Retour</a>
